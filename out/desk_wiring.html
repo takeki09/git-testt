@@ -69,7 +69,7 @@ li{margin:4px 0}
 
 <main class="w">
 <div class="lead">
-<div><b>周辺機器はモニタに挿しっぱなし</b><span>HHKB・マウス・MV7+ は JAPANNEXT の USB-A へ。KVM が画面に出ているPCへ渡す</span></div>
+<div><b>周辺機器はモニタに挿しっぱなし</b><span>HHKB・MV7+ は JAPANNEXT の USB-A ×2 へ。KVM が画面に出ているPCへ渡す。すべて有線</span></div>
 <div><b>Mac mini のケーブルは触らない</b><span>HDMI×2 と USB-A⇄B を一度つないだら終わり</span></div>
 <div><b>会社PCは USB-C を1本挿すだけ</b><span>映像＋充電90W＋キーボード等の信号がまとめて通る</span></div>
 </div>
@@ -83,7 +83,7 @@ li{margin:4px 0}
 <small>選ぶと、そのとき働く経路だけが濃く表示されます</small>
 </div>
 <figure>
-<svg class="dia" viewBox="0 0 900 500" role="img" aria-label="Mac mini は HDMI と UGREEN ハブ経由の USB-B で JAPANNEXT に、ハブの HDMI で BenQ につながる。会社PC は USB-C 1本で JAPANNEXT につながる。キーボード・マウス・マイクは JAPANNEXT の USB-A につながり、KVM が入力に合わせてどちらかのPCへ渡す。">
+<svg class="dia" viewBox="0 0 900 500" role="img" aria-label="Mac mini は HDMI と UGREEN ハブ経由の USB-B で JAPANNEXT に、ハブの HDMI で BenQ に、トラックパッドは USB で Mac mini に直接つながる。会社PC は USB-C 1本で JAPANNEXT につながる。キーボードとマイクは JAPANNEXT の USB-A につながり、KVM が入力に合わせてどちらかのPCへ渡す。">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
 
 <!-- Mac側 -->
@@ -127,12 +127,12 @@ li{margin:4px 0}
 <rect x="470" y="170" width="150" height="70" rx="8" fill="var(--zone)" stroke="var(--co2)" stroke-width="1.5"/>
 <text class="t" x="545" y="200" text-anchor="middle">KVM</text>
 <text class="s" x="545" y="220" text-anchor="middle">入力に合わせて切替</text>
-<path class="in" d="M545 240V350"/>
+<path class="in" d="M545 240V300M470 300H620M470 300V350M620 300V350"/>
 <path class="in g mac" d="M390 80H440V190H470"/>
 <path class="in g mac" d="M390 200H440"/>
 <path class="in g pc" d="M390 320H440V220H470"/>
-<rect class="port" x="530" y="350" width="30" height="10" rx="2"/>
-<text class="s" x="568" y="344">USB-A</text>
+<rect class="port" x="455" y="350" width="30" height="10" rx="2"/><rect class="port" x="605" y="350" width="30" height="10" rx="2"/>
+<text class="s" x="545" y="344" text-anchor="middle">USB-A ×2</text>
 
 <!-- BenQ -->
 <rect class="box" x="740" y="60" width="110" height="296" rx="8"/>
@@ -143,17 +143,23 @@ li{margin:4px 0}
 <text class="s" x="795" y="272" text-anchor="middle">Mac 専用</text>
 
 <!-- 周辺機器 -->
-<path class="c" d="M545 360V392M405 392H685M405 392V420M545 392V420M685 392V420"/>
+<path class="c" d="M470 360V420M620 360V420"/>
+<text class="lb" x="478" y="396">C⇄A</text><text class="lb" x="628" y="396">C⇄A</text>
 <g>
-<rect class="box" x="345" y="420" width="120" height="52" rx="8"/><text class="t" x="405" y="443" text-anchor="middle">HHKB</text><text class="s" x="405" y="461" text-anchor="middle">有線</text>
-<rect class="box" x="485" y="420" width="120" height="52" rx="8"/><text class="t" x="545" y="443" text-anchor="middle">マウス</text><text class="s" x="545" y="461" text-anchor="middle">挿しっぱなし</text>
-<rect class="box" x="625" y="420" width="120" height="52" rx="8"/><text class="t" x="685" y="443" text-anchor="middle">MV7+</text><text class="s" x="685" y="461" text-anchor="middle">マイク</text>
+<rect class="box" x="400" y="420" width="140" height="52" rx="8"/><text class="t" x="470" y="443" text-anchor="middle">HHKB</text><text class="s" x="470" y="461" text-anchor="middle">HYBRID Type-S・有線</text>
+<rect class="box" x="560" y="420" width="120" height="52" rx="8"/><text class="t" x="620" y="443" text-anchor="middle">MV7+</text><text class="s" x="620" y="461" text-anchor="middle">マイク</text>
 </g>
-<text class="s" x="30" y="420">実線＝つなぎっぱなし</text>
-<text class="s" x="30" y="440" style="fill:var(--ac)!important">破線（橙）＝使うときだけ挿す</text>
-<text class="s" x="30" y="460">点線＝モニタ内部の経路</text>
+<g class="g mac">
+<path class="c" d="M30 215H16V425H26" marker-end="url(#ar)"/>
+<rect class="box" x="30" y="400" width="170" height="60" rx="8"/>
+<text class="t" x="115" y="427" text-anchor="middle">トラックパッド</text>
+<text class="s" x="115" y="446" text-anchor="middle">Mac mini に USB 直結</text>
+</g>
+<text class="s" x="700" y="420">実線＝つなぎっぱなし</text>
+<text class="s" x="700" y="440" style="fill:var(--ac)!important">破線（橙）＝使うときだけ挿す</text>
+<text class="s" x="700" y="460">点線＝モニタ内部の経路</text>
 </svg>
-<figcaption>周辺機器は JAPANNEXT の USB-A に集め、KVM が「HDMI/DP のとき USB-B（Mac）」「USB-C のとき USB-C（会社PC）」へ渡す。BenQ は常に Mac の画面。</figcaption>
+<figcaption>HHKB と MV7+ は JAPANNEXT の USB-A ×2 に挿し、KVM が「HDMI/DP のとき USB-B（Mac）」「USB-C のとき USB-C（会社PC）」へ渡す。BenQ とトラックパッドは常に Mac 専用（トラックパッドは Windows では使えないため Mac mini に直接）。</figcaption>
 </figure>
 
 <h2 style="margin-top:28px">電源</h2>
@@ -163,13 +169,14 @@ li{margin:4px 0}
 <section>
 <h2>切り替え方</h2>
 <table class="stack">
-<thead><tr><th>使うPC</th><th>やること</th><th>画面</th><th>キーボード・マウス・マイク</th></tr></thead>
+<thead><tr><th>使うPC</th><th>やること</th><th>画面</th><th>キーボード・マイク</th></tr></thead>
 <tbody>
 <tr><td><b>Mac mini</b></td><td>モニタの入力を <b>HDMI（または DP）</b> にする</td><td>メイン＝Mac／縦置き＝Mac</td><td>Mac mini で使える</td></tr>
 <tr><td><b>会社PC</b></td><td>会社PCに <b>USB-C を1本挿す</b> → 入力を <b>USB-C</b> にする</td><td>メイン＝会社PC／縦置き＝Mac のまま</td><td>会社PC で使える</td></tr>
 <tr><td>会社PCを持って出る</td><td>USB-C を抜く → 入力を HDMI に戻す</td><td>—</td><td>Mac mini に戻る</td></tr>
 </tbody></table>
 <p style="color:var(--mut);font-size:14px">会社PCを使っている間も BenQ には Mac の画面（VS Code など）が出たまま。ただし操作は会社PC側になる。</p>
+<p style="font-size:14px"><span class="ng">未定：</span>会社PC用のマウス。トラックパッドは Windows では使えない。モニタの USB-A は2つとも埋まるので、有線マウスを足すなら小さな USB ハブが要る（会社PC本体のタッチパッドで済ませる手もある）。</p>
 </section>
 
 <section class="grid2">
@@ -180,6 +187,7 @@ li{margin:4px 0}
 <tbody>
 <tr><td><b>USB-C ⇄ USB-C</b></td><td>会社PC → モニタ</td><td><span class="ok">決定</span> UGREEN USB4 40Gbps 240W 8K 1m（約1,800円）</td></tr>
 <tr><td><b>USB-A ⇄ USB-B</b></td><td>ハブ → モニタ USB-B</td><td>家のプリンタケーブルを確認。無ければ USB 2.0・1.5m（数百円〜）</td></tr>
+<tr><td><b>USB-C ⇄ USB-A</b> ×2</td><td>HHKB・MV7+ → モニタ USB-A</td><td>USB 2.0 で可。MV7+ は今の C⇄C に「USB-C（メス）→ USB-A（オス）」変換を付けても可。HHKB は今のケーブルを確認</td></tr>
 <tr><td>HDMI ×2</td><td>Mac → モニタ／ハブ → BenQ</td><td>付属品と今のケーブルを使う（買い足し不要）</td></tr>
 </tbody></table>
 <p style="font-size:14px;margin-top:10px"><span class="ng">使えない：</span>Apple 純正の USB-C 充電ケーブル、CIO シリコン 480Mbps 版、Anker PowerLine III Flow など USB 2.0 のもの（映像が出ない）。OWC TB5 0.3m は短すぎる。</p>
@@ -187,7 +195,7 @@ li{margin:4px 0}
 <div>
 <h2>届いたら確かめること</h2>
 <ol>
-<li>モニタの USB-B が 2.0 か 3.0 か<span class="tag">2.0 のプラグはどちらにも挿さる</span></li>
+<li><s>モニタの USB-B が 2.0 か 3.0 か</s><span class="tag">12/15 確認：2.0 の形。プリンタケーブルが挿さる</span></li>
 <li>入力と USB の行き先を結びつける設定がメニューにあるか（自動の機種もある）</li>
 <li>Mac mini（M6）本体に HDMI 端子があるか。無ければ USB-C → HDMI／DP</li>
 <li>今の BenQ 用 HDMI と付属 HDMI が、新しい置き場所で届く長さか</li>
