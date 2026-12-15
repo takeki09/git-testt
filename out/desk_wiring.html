@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>デスクの配線図</title>
+<meta name="claude:search" content="自宅デスクの配線図。Mac mini と会社のノートPCを、KVM付き4Kモニタと縦置きサブモニタにつなぐ構成を図で示し、ボタンで使うPCを切り替えると有効な経路が光る。切り替え手順、届いたら確かめること、買うケーブル、昇降デスクの取り回しも載せたエンジニアリング資料風のページ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0f1e,#e8ecfa);--mut:light-dark(#4a5270,#9aa3c4);--zone:light-dark(#eef2ff,#141a30);--line:light-dark(#c9d2f0,#2a3358);--co:#1240e0;--co2:light-dark(#1240e0,#7d9bff);--ac:light-dark(#d9480f,#ff8a4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--co);color:#fff;padding:22px 16px 20px}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font:700 clamp(28px,5vw,44px)/1.1 "Space Grotesk","Noto Sans JP",sans-serif;margin:0 0 6px}
+header p{margin:0;opacity:.9;font-size:15px}
+h2{font:700 22px/1.3 "Noto Sans JP",sans-serif;margin:0 0 12px}
+section{padding:28px 0;border-top:1px solid var(--line)}
+.lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:20px 0 8px}
+.lead div{background:var(--zone);padding:14px 16px;border-radius:6px}
+.lead b{display:block;font-size:17px}
+.lead span{color:var(--mut);font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 8px}
+.bar button{font:500 15px "Noto Sans JP",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:2px solid var(--co2);background:transparent;color:var(--co2);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--co2);color:var(--bg)}
+.bar button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.bar small{color:var(--mut);font-size:14px}
+figure{margin:0}
+svg.dia{width:100%;height:auto;display:block;color:var(--ink);background:var(--zone);border-radius:8px}
+svg text{font-family:"Noto Sans JP",sans-serif;fill:currentColor}
+.box{fill:var(--bg);stroke:currentColor;stroke-width:1.5}
+.mon{fill:var(--bg);stroke:var(--co2);stroke-width:2.5}
+.port{fill:var(--co2)}
+.c{fill:none;stroke:var(--co2);stroke-width:3}
+.c.pc{stroke:var(--ac);stroke-dasharray:9 6}
+.in{fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:3 4}
+.t{font-size:14px;font-weight:700}
+.s{font-size:12px;fill:var(--mut)!important}
+.lb{font-size:12.5px;font-weight:500}
+.lb.pc{fill:var(--ac)!important}
+.g{transition:opacity .25s}
+body.m-mac .pc,body.m-pc .mac{opacity:.18}
+figcaption{color:var(--mut);font-size:14px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--zone);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+ol,ul{margin:0;padding-inline-start:1.3em}
+li{margin:4px 0}
+.ok{color:var(--co2);font-weight:700}
+.ng{color:var(--ac);font-weight:700}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--zone);color:var(--mut);margin-inline-start:6px}
+.pw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pw span{background:var(--zone);padding:8px 14px;border-radius:6px;font-size:15px}
+.pw .src{background:var(--co);color:#fff}
+@media(prefers-reduced-motion:reduce){.g{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="m-all">
+<header><div class="w">
+<h1>デスクの配線図</h1>
+<p>第2版（付属品を反映）・2026-12-07 作成　Mac mini（M6）＋会社PC（Windows ノート）＋JAPANNEXT 31.5型4K（KVM）＋BenQ G2411HD（縦置き）</p>
+</div></header>
+
+<main class="w">
+<div class="lead">
+<div><b>周辺機器はモニタに挿しっぱなし</b><span>HHKB・マウス・MV7+ は JAPANNEXT の USB-A へ。KVM が画面に出ているPCへ渡す</span></div>
+<div><b>Mac mini のケーブルは触らない</b><span>HDMI×2 と USB-A⇄B を一度つないだら終わり</span></div>
+<div><b>会社PCは USB-C を1本挿すだけ</b><span>映像＋充電90W＋キーボード等の信号がまとめて通る</span></div>
+</div>
+
+<section style="border:0;padding-top:8px">
+<h2>配線図</h2>
+<div class="bar" role="group" aria-label="使うPCを選ぶ">
+<button id="b-all" aria-pressed="true" data-m="all">全体</button>
+<button id="b-mac" aria-pressed="false" data-m="mac">Mac mini を使う</button>
+<button id="b-pc" aria-pressed="false" data-m="pc">会社PC を使う</button>
+<small>選ぶと、そのとき働く経路だけが濃く表示されます</small>
+</div>
+<figure>
+<svg class="dia" viewBox="0 0 900 500" role="img" aria-label="Mac mini は HDMI と UGREEN ハブ経由の USB-B で JAPANNEXT に、ハブの HDMI で BenQ につながる。会社PC は USB-C 1本で JAPANNEXT につながる。キーボード・マウス・マイクは JAPANNEXT の USB-A につながり、KVM が入力に合わせてどちらかのPCへ渡す。">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+
+<!-- Mac側 -->
+<g class="g mac">
+<rect class="box" x="30" y="50" width="170" height="60" rx="8"/>
+<text class="t" x="115" y="77" text-anchor="middle">UGREEN ハブ</text>
+<text class="s" x="115" y="96" text-anchor="middle">Revodok Pro 8-in-1</text>
+<rect class="box" x="30" y="170" width="170" height="60" rx="8"/>
+<text class="t" x="115" y="197" text-anchor="middle">Mac mini（M6）</text>
+<text class="s" x="115" y="216" text-anchor="middle">机の上・つなぎっぱなし</text>
+<line class="c" x1="115" y1="170" x2="115" y2="110"/>
+<text class="lb" x="123" y="145">USB-C</text>
+<path class="c" d="M200 80H376" marker-end="url(#ar)"/>
+<text class="lb" x="288" y="70" text-anchor="middle">USB-A ⇄ USB-B</text>
+<text class="s" x="288" y="100" text-anchor="middle">プリンタケーブル 1.5m</text>
+<path class="c" d="M200 200H376" marker-end="url(#ar)"/>
+<text class="lb" x="288" y="190" text-anchor="middle">HDMI（モニタ付属）</text>
+<text class="s" x="288" y="220" text-anchor="middle">4K 60Hz</text>
+</g>
+<!-- BenQ への HDMI（常時） -->
+<path class="c" d="M70 50V22H790V56" marker-end="url(#ar)"/>
+<text class="lb" x="430" y="16" text-anchor="middle">HDMI（今使っているケーブル）　ハブ → BenQ</text>
+
+<!-- 会社PC -->
+<g class="g pc">
+<rect class="box" x="30" y="290" width="170" height="60" rx="8"/>
+<text class="t" x="115" y="317" text-anchor="middle">会社PC</text>
+<text class="s" x="115" y="336" text-anchor="middle">Windows ノート</text>
+<path class="c pc" d="M200 320H376" marker-end="url(#ar)"/>
+<text class="lb pc" x="288" y="310" text-anchor="middle">USB-C 1本（抜き差し）</text>
+<text class="s" x="288" y="340" text-anchor="middle">映像＋充電90W＋USB</text>
+</g>
+
+<!-- JAPANNEXT -->
+<rect class="mon" x="380" y="44" width="300" height="312" rx="10"/>
+<text class="t" x="560" y="74" text-anchor="middle">JAPANNEXT 31.5型 4K</text>
+<text class="s" x="560" y="92" text-anchor="middle">JN-IPS315UHDR-C90W-HSP</text>
+<rect class="port" x="378" y="72" width="10" height="16" rx="2"/><text class="s" x="396" y="104">USB-B</text>
+<rect class="port" x="378" y="192" width="10" height="16" rx="2"/><text class="s" x="396" y="224">HDMI</text>
+<rect class="port" x="378" y="312" width="10" height="16" rx="2"/><text class="s" x="396" y="344">USB-C</text>
+<rect x="470" y="170" width="150" height="70" rx="8" fill="var(--zone)" stroke="var(--co2)" stroke-width="1.5"/>
+<text class="t" x="545" y="200" text-anchor="middle">KVM</text>
+<text class="s" x="545" y="220" text-anchor="middle">入力に合わせて切替</text>
+<path class="in" d="M545 240V350"/>
+<path class="in g mac" d="M390 80H440V190H470"/>
+<path class="in g mac" d="M390 200H440"/>
+<path class="in g pc" d="M390 320H440V220H470"/>
+<rect class="port" x="530" y="350" width="30" height="10" rx="2"/>
+<text class="s" x="568" y="344">USB-A</text>
+
+<!-- BenQ -->
+<rect class="box" x="740" y="60" width="110" height="296" rx="8"/>
+<text class="t" x="795" y="190" text-anchor="middle">BenQ</text>
+<text class="t" x="795" y="210" text-anchor="middle">G2411HD</text>
+<text class="s" x="795" y="236" text-anchor="middle">縦置き</text>
+<text class="s" x="795" y="254" text-anchor="middle">VS Code 用</text>
+<text class="s" x="795" y="272" text-anchor="middle">Mac 専用</text>
+
+<!-- 周辺機器 -->
+<path class="c" d="M545 360V392M405 392H685M405 392V420M545 392V420M685 392V420"/>
+<g>
+<rect class="box" x="345" y="420" width="120" height="52" rx="8"/><text class="t" x="405" y="443" text-anchor="middle">HHKB</text><text class="s" x="405" y="461" text-anchor="middle">有線</text>
+<rect class="box" x="485" y="420" width="120" height="52" rx="8"/><text class="t" x="545" y="443" text-anchor="middle">マウス</text><text class="s" x="545" y="461" text-anchor="middle">挿しっぱなし</text>
+<rect class="box" x="625" y="420" width="120" height="52" rx="8"/><text class="t" x="685" y="443" text-anchor="middle">MV7+</text><text class="s" x="685" y="461" text-anchor="middle">マイク</text>
+</g>
+<text class="s" x="30" y="420">実線＝つなぎっぱなし</text>
+<text class="s" x="30" y="440" style="fill:var(--ac)!important">破線（橙）＝使うときだけ挿す</text>
+<text class="s" x="30" y="460">点線＝モニタ内部の経路</text>
+</svg>
+<figcaption>周辺機器は JAPANNEXT の USB-A に集め、KVM が「HDMI/DP のとき USB-B（Mac）」「USB-C のとき USB-C（会社PC）」へ渡す。BenQ は常に Mac の画面。</figcaption>
+</figure>
+
+<h2 style="margin-top:28px">電源</h2>
+<div class="pw"><span class="src">延長コード → 天板裏のケーブルトレー</span><span>JAPANNEXT</span><span>BenQ</span><span>Mac mini</span><span>E7H（脚）</span></div>
+</section>
+
+<section>
+<h2>切り替え方</h2>
+<table class="stack">
+<thead><tr><th>使うPC</th><th>やること</th><th>画面</th><th>キーボード・マウス・マイク</th></tr></thead>
+<tbody>
+<tr><td><b>Mac mini</b></td><td>モニタの入力を <b>HDMI（または DP）</b> にする</td><td>メイン＝Mac／縦置き＝Mac</td><td>Mac mini で使える</td></tr>
+<tr><td><b>会社PC</b></td><td>会社PCに <b>USB-C を1本挿す</b> → 入力を <b>USB-C</b> にする</td><td>メイン＝会社PC／縦置き＝Mac のまま</td><td>会社PC で使える</td></tr>
+<tr><td>会社PCを持って出る</td><td>USB-C を抜く → 入力を HDMI に戻す</td><td>—</td><td>Mac mini に戻る</td></tr>
+</tbody></table>
+<p style="color:var(--mut);font-size:14px">会社PCを使っている間も BenQ には Mac の画面（VS Code など）が出たまま。ただし操作は会社PC側になる。</p>
+</section>
+
+<section class="grid2">
+<div>
+<h2>買うケーブル</h2>
+<table class="stack">
+<thead><tr><th>ケーブル</th><th>用途</th><th>状態</th></tr></thead>
+<tbody>
+<tr><td><b>USB-C ⇄ USB-C</b></td><td>会社PC → モニタ</td><td><span class="ok">決定</span> UGREEN USB4 40Gbps 240W 8K 1m（約1,800円）</td></tr>
+<tr><td><b>USB-A ⇄ USB-B</b></td><td>ハブ → モニタ USB-B</td><td>家のプリンタケーブルを確認。無ければ USB 2.0・1.5m（数百円〜）</td></tr>
+<tr><td>HDMI ×2</td><td>Mac → モニタ／ハブ → BenQ</td><td>付属品と今のケーブルを使う（買い足し不要）</td></tr>
+</tbody></table>
+<p style="font-size:14px;margin-top:10px"><span class="ng">使えない：</span>Apple 純正の USB-C 充電ケーブル、CIO シリコン 480Mbps 版、Anker PowerLine III Flow など USB 2.0 のもの（映像が出ない）。OWC TB5 0.3m は短すぎる。</p>
+</div>
+<div>
+<h2>届いたら確かめること</h2>
+<ol>
+<li>モニタの USB-B が 2.0 か 3.0 か<span class="tag">2.0 のプラグはどちらにも挿さる</span></li>
+<li>入力と USB の行き先を結びつける設定がメニューにあるか（自動の機種もある）</li>
+<li>Mac mini（M6）本体に HDMI 端子があるか。無ければ USB-C → HDMI／DP</li>
+<li>今の BenQ 用 HDMI と付属 HDMI が、新しい置き場所で届く長さか</li>
+<li>Mac mini の電源ボタンの位置（M4 以降は底面）</li>
+</ol>
+</div>
+</section>
+
+<section class="grid2">
+<div>
+<h2>モニタアームと置き場所</h2>
+<ul>
+<li>アームは Amazonベーシック シングル ×2（JAPANNEXT 用・BenQ 縦置き用）。最大32型・10kg・VESA 100×100 で JAPANNEXT（約8kg・スタンド込み）は範囲内</li>
+<li>COFO の天板は縁が曲線 → <b>平らな所にクランプ</b></li>
+<li>Mac mini は<b>机の奥（モニタ裏寄り）</b>に置く。天板裏は子どものいたずら対策で見送り</li>
+<li>電源ボタン対策：「停電後に自動的に起動」をオン。終了・スリープは Apple メニューから</li>
+</ul>
+</div>
+<div>
+<h2>昇降デスクの取り回し</h2>
+<ul>
+<li>床へ降りる電源ケーブルは<b>一番高くしたとき（約130cm）でも張らない</b>長さを残す</li>
+<li>Mac mini とモニタの間は机と一緒に動くので、たるみは不要</li>
+<li>ケーブルスパインは手持ちで代用。天板裏は面ファスナーで束ねる</li>
+<li>床は机のキャスター4か所だけ保護。受け皿は W3 の車輪幅を測ってから（TRUSCO TUR790-BK なら幅約35mm以下）</li>
+</ul>
+</div>
+</section>
+</main>
+
+<script>
+{
+const bs=[...document.querySelectorAll('.bar button')];
+function set(m){document.body.className='m-'+m;for(const b of bs)b.setAttribute('aria-pressed',b.dataset.m===m)}
+for(const b of bs)b.addEventListener('click',()=>set(b.dataset.m));
+}
+</script>
+</body>
+</html>
